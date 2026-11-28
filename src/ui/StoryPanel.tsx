@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { formatDate, type Pikachu } from '../content';
 
 type Props = { pikachu: Pikachu; onClose: () => void; onPrev: () => void; onNext: () => void };
 
 export function StoryPanel({ pikachu, onClose, onPrev, onNext }: Props) {
+  const [failedVideo, setFailedVideo] = useState(''); // slug whose video failed to load in the page
   return (
     <aside className="panel" aria-label={`Story of ${pikachu.name}`}>
       <div className="panel-bar">
@@ -24,16 +26,23 @@ export function StoryPanel({ pikachu, onClose, onPrev, onNext }: Props) {
         <video
           key={pikachu.slug}
           className="story-video"
-          // #t=0.001 makes mobile Safari load and show the first frame instead of a black box.
-          src={`/videos/${pikachu.slug}.mp4#t=0.001`}
+          src={`/videos/${pikachu.slug}.mp4`}
+          // Poster + preload="none": iPhone Safari failed to load the video in the background, so it only loads on tap.
+          poster={`/videos/${pikachu.slug}.jpg`}
           controls
           playsInline
-          preload="metadata"
+          preload="none"
+          onError={() => setFailedVideo(pikachu.slug)}
           aria-label={`Story video of ${pikachu.name}`}
         >
           {/* Subtitles sit next to the video as <slug>.vtt; the browser ignores the track if the file is missing. */}
           <track kind="subtitles" srcLang="en" label="English" src={`/videos/${pikachu.slug}.vtt`} />
         </video>
+      )}
+      {failedVideo === pikachu.slug && (
+        <p className="muted">
+          The video would not play here. <a href={`/videos/${pikachu.slug}.mp4`}>Open it directly</a>.
+        </p>
       )}
       {pikachu.story.length ? (
         <details key={pikachu.slug} className="story">

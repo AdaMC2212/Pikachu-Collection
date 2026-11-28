@@ -29,6 +29,7 @@ nav button.on { background: var(--accent); color: #2b1c08; font-weight: 600; }
 
 .tip { position: absolute; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); margin: 0; text-align: center; color: var(--muted); font-size: 0.9rem; pointer-events: none; }
 .muted { color: var(--muted); }
+.muted a { color: var(--accent); }
 
 .panel {
   position: absolute; top: 0; right: 0; bottom: 0; width: 400px; padding: 20px 26px 26px; overflow-y: auto;
