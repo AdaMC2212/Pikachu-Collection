@@ -24,7 +24,8 @@ export function StoryPanel({ pikachu, onClose, onPrev, onNext }: Props) {
         <video
           key={pikachu.slug}
           className="story-video"
-          src={`/videos/${pikachu.slug}.mp4`}
+          // #t=0.001 makes mobile Safari load and show the first frame instead of a black box.
+          src={`/videos/${pikachu.slug}.mp4#t=0.001`}
           controls
           playsInline
           preload="metadata"
@@ -34,13 +35,14 @@ export function StoryPanel({ pikachu, onClose, onPrev, onNext }: Props) {
           <track kind="subtitles" srcLang="en" label="English" src={`/videos/${pikachu.slug}.vtt`} />
         </video>
       )}
-      <div className="story">
-        {pikachu.story.length ? (
-          pikachu.story.map((para, i) => <p key={i}>{para}</p>)
-        ) : (
-          <p className="muted">Story coming soon.</p>
-        )}
-      </div>
+      {pikachu.story.length ? (
+        <details key={pikachu.slug} className="story">
+          <summary>Read the story</summary>
+          {pikachu.story.map((para, i) => <p key={i}>{para}</p>)}
+        </details>
+      ) : (
+        <p className="muted">Story coming soon.</p>
+      )}
       <p className="hint">Drag to rotate. Pinch or scroll to zoom.</p>
     </aside>
   );
