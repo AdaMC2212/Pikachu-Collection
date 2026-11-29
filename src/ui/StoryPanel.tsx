@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { formatDate, type Pikachu } from '../content';
 
 // A Story may place pictures with @image1, @image2, ... (files in public/story-images/<slug>/imageN.jpg).
-// "@show this pikachu" is a cue for the Story Video only and is not shown.
-const MARKER = /(@image\d+|@show this pikachu)/g;
+// "@show this pikachu" and "(insert ... video)" are cues for the Story Video only and are not shown.
+const MARKER = /(@image\d+|@show this pikachu|\(insert [^)]*video\))/g;
 
 function StoryImage({ slug, n }: { slug: string; n: string }) {
   const [large, setLarge] = useState(false);
@@ -25,7 +25,7 @@ function StoryText({ slug, text }: { slug: string; text: string }) {
       {text.split(MARKER).map((part, i) => {
         const m = part.match(/^@image(\d+)$/);
         if (m) return <StoryImage key={i} slug={slug} n={m[1]} />;
-        if (part === '@show this pikachu') return null;
+        if (part === '@show this pikachu' || /^\(insert [^)]*video\)$/.test(part)) return null;
         return part;
       })}
     </>
