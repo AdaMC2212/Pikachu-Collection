@@ -9,4 +9,4 @@ placeAcquired: Pokemon Store GuangZhou
 lat: 23.1291
 lng: 113.2644
 ---
-This happens when boss Emily went to GuangZhou and asking everyone in the group whoever wants to buy 30th anniversary packs from GuangZhou pokemon store. Im like, packs? Nah i aint into that shit bruh, but 30th anniversary plushies? that shit is fire! But she was like WTF is that? then i show her @image1, she was like yes thay have that here, im like lets fucking gooo! and show @image2 circle the pikachus i wanted, she say no they dont have them, the only ones are this @image3, this @image4, this @image5, this @image6. Then im like Fahhhh, and this is how i get this pikachu @show this pikachu
+this story continue after i chose which China 30th anniversary plushy i want to tell Emily, then i saw on the photo. CHOTOMATE! is that? @image1 The Golden 30th annniversary pikachu! why do they have that? I immediately ask Emily to double check if its really the it and for fuck sake it is. Man im like say no more give me that shit, send it back to me right now. Fun fact it is also the first pikachu i own that is not yellow
