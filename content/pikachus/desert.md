@@ -6,6 +6,6 @@ dateAcquired: 2026-11-10
 BoughtBy: myself
 # Where you got it (for example Pokemon Center Tokyo DX, Japan)
 placeAcquired: Pokemon Online Store UK
-lat:
-lng:
+lat: 51.5074
+lng: -0.1278
 ---

@@ -6,6 +6,6 @@ dateAcquired: 2026-10-21
 BoughtBy: myself
 # Where you got it (for example Pokemon Center Tokyo DX, Japan)
 placeAcquired: KidzStation Jakarta
-lat:
-lng:
+lat: -6.2088
+lng: 106.8456
 ---

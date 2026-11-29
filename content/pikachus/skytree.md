@@ -6,6 +6,6 @@ dateAcquired: 2026-05-03
 BoughtBy: myself
 # Where you got it (for example Pokemon Center Tokyo DX, Japan)
 placeAcquired: Pokemon Center Skytree
-lat:
-lng:
+lat: 35.7101
+lng: 139.8107
 ---

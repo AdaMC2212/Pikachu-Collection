@@ -6,6 +6,6 @@ dateAcquired: 2026-05-05
 BoughtBy: myself
 # Where you got it (for example Pokemon Center Tokyo DX, Japan)
 placeAcquired: Gotemba Premium Outlet
-lat:
-lng:
+lat: 35.3086
+lng: 138.9675
 ---

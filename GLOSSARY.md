@@ -18,6 +18,9 @@ The person who bought a Pikachu at its Origin. Often the owner, but it may be so
 **Handover**
 The date a Pikachu reached the owner's hands. The same as the Origin date when the owner is the Buyer; later when someone else bought it.
 
+**Story Image**
+A picture the owner places inside a Story at the point where it belongs in the telling, such as a screenshot that was shown to someone. A Story may have none or several.
+
 **Story Video**
 An animated retelling of one Story, narrated word for word by a voiceover. Every Pikachu has at most one Story Video, and only a Pikachu with a Story can have one.
 

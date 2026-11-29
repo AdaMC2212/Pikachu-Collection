@@ -6,6 +6,6 @@ dateAcquired: 2026-11-24
 BoughtBy: My Older Brother
 # Where you got it (for example Pokemon Center Tokyo DX, Japan)
 placeAcquired: Pokemon Store Narita Airport
-lat:
-lng:
+lat: 35.7720
+lng: 140.3929
 ---

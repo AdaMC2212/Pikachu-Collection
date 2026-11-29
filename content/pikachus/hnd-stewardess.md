@@ -6,6 +6,6 @@ dateAcquired: 2026-05-06
 BoughtBy: myself
 # Where you got it (for example Pokemon Center Tokyo DX, Japan)
 placeAcquired: Haneda Airport
-lat:
-lng:
+lat: 35.5494
+lng: 139.7798
 ---

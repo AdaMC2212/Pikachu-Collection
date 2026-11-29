@@ -1,6 +1,37 @@
 import { useState } from 'react';
 import { formatDate, type Pikachu } from '../content';
 
+// A Story may place pictures with @image1, @image2, ... (files in public/story-images/<slug>/imageN.jpg).
+// "@show this pikachu" is a cue for the Story Video only and is not shown.
+const MARKER = /(@image\d+|@show this pikachu)/g;
+
+function StoryImage({ slug, n }: { slug: string; n: string }) {
+  const [large, setLarge] = useState(false);
+  return (
+    <button
+      type="button"
+      className={large ? 'story-image large' : 'story-image'}
+      onClick={() => setLarge(!large)}
+      aria-label={large ? `Shrink picture ${n}` : `Enlarge picture ${n}`}
+    >
+      <img src={`/story-images/${slug}/image${n}.jpg`} alt={`Picture ${n} from the story`} loading="lazy" />
+    </button>
+  );
+}
+
+function StoryText({ slug, text }: { slug: string; text: string }) {
+  return (
+    <>
+      {text.split(MARKER).map((part, i) => {
+        const m = part.match(/^@image(\d+)$/);
+        if (m) return <StoryImage key={i} slug={slug} n={m[1]} />;
+        if (part === '@show this pikachu') return null;
+        return part;
+      })}
+    </>
+  );
+}
+
 type Props = { pikachu: Pikachu; onClose: () => void; onPrev: () => void; onNext: () => void };
 
 export function StoryPanel({ pikachu, onClose, onPrev, onNext }: Props) {
@@ -47,7 +78,11 @@ export function StoryPanel({ pikachu, onClose, onPrev, onNext }: Props) {
       {pikachu.story.length ? (
         <details key={pikachu.slug} className="story">
           <summary>Read the story</summary>
-          {pikachu.story.map((para, i) => <p key={i}>{para}</p>)}
+          {pikachu.story.map((para, i) => (
+            <p key={i}>
+              <StoryText slug={pikachu.slug} text={para} />
+            </p>
+          ))}
         </details>
       ) : (
         <p className="muted">Story coming soon.</p>
