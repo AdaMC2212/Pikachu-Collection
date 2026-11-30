@@ -55,7 +55,7 @@ export function StoryPanel({ pikachu, onClose, onPrev, onNext }: Props) {
       )}
       {pikachu.hasVideo && (
         <video
-          key={pikachu.slug}
+          key={`video-${pikachu.slug}`}
           className="story-video"
           src={`/videos/${pikachu.slug}.mp4`}
           // Poster + preload="none": iPhone Safari failed to load the video in the background, so it only loads on tap.
@@ -76,7 +76,7 @@ export function StoryPanel({ pikachu, onClose, onPrev, onNext }: Props) {
         </p>
       )}
       {pikachu.story.length ? (
-        <details key={pikachu.slug} className="story">
+        <details key={`story-${pikachu.slug}`} className="story">
           <summary>Read the story</summary>
           {pikachu.story.map((para, i) => (
             <p key={i}>
