@@ -8,6 +8,7 @@ export type Pikachu = {
   lat?: number;
   lng?: number;
   story: string[]; // paragraphs
+  heightCm?: number; // real height of the item, from `height:` in the story file
   hasModel: boolean;
   hasVideo: boolean; // a Story Video exists at /videos/<slug>.mp4
 };
@@ -37,6 +38,7 @@ function parse(path: string, raw: string): Pikachu {
     lat: num(meta.lat),
     lng: num(meta.lng),
     story: (match?.[2] ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
+    heightCm: num(meta.height),
     hasModel: __MODELS__.includes(slug),
     hasVideo: __VIDEOS__.includes(slug),
   };
@@ -57,3 +59,10 @@ export function formatDate(iso: string): string {
     ? iso
     : d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
 }
+
+// Pikachus without a height are assumed to be a typical keychain plush.
+const DEFAULT_HEIGHT_CM = 12;
+const tallestCm = Math.max(...pikachus.map((p) => p.heightCm ?? DEFAULT_HEIGHT_CM));
+
+// How tall a Pikachu stands relative to the tallest one in the Collection (which fills its shelf space).
+export const sizeScale = (p: Pikachu): number => (p.heightCm ?? DEFAULT_HEIGHT_CM) / tallestCm;

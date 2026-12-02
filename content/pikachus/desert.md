@@ -1,5 +1,7 @@
 ---
 name: Desert
+# Real height in cm (Desert Pikachu plush key chain, official 10×9×13 cm)
+height: 13
 # Date you got it, as YYYY-MM-DD (for example 2025-04-12)
 dateBought: 2026-10-28
 dateAcquired: 2026-11-10

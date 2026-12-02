@@ -1,5 +1,7 @@
 ---
 name: Tokyo Station
+# Real height in cm (Station Master Pikachu keychain, listed ~13 cm)
+height: 13
 # Date you got it, as YYYY-MM-DD (for example 2025-04-12)
 dateBought: 2026-05-04
 dateAcquired: 2026-05-04

@@ -1,5 +1,7 @@
 ---
 name: 2D Gameboy
+# Real height in cm (はじまりのピカチュウ mascot, official W12×D3.5×H10 cm)
+height: 10
 # Date you got it, as YYYY-MM-DD (for example 2025-04-12)
 dateBought: 2026-11-22
 dateAcquired: 2026-11-24

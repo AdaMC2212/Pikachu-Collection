@@ -1,5 +1,7 @@
 ---
 name: HND stewardess
+# Real height in cm (Haneda CA Pikachu mascot, listed ~12 cm)
+height: 12
 # Date you got it, as YYYY-MM-DD (for example 2025-04-12)
 dateBought: 2026-05-06
 dateAcquired: 2026-05-06

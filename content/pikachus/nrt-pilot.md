@@ -1,5 +1,7 @@
 ---
 name: NRT pilot
+# Real height in cm (Narita pilot mascot, listed H12 cm)
+height: 12
 # Date you got it, as YYYY-MM-DD (for example 2025-04-12)
 dateBought: 2026-11-23
 dateAcquired: 2026-11-24

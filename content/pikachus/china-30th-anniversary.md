@@ -1,5 +1,7 @@
 ---
 name: China 30th Anniversary
+# Real height in cm (estimate: no size published for the China charm series)
+height: 12
 # Date you got it, as YYYY-MM-DD (for example 2025-04-12)
 dateBought: 2026-09-19
 dateAcquired: 2026-09-21

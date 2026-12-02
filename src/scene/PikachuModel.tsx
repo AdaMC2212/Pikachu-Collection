@@ -2,13 +2,14 @@ import { Component, Suspense, useMemo, useRef, useState, type ReactNode } from '
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-import type { Pikachu } from '../content';
+import { sizeScale as scaleOf, type Pikachu } from '../content';
 import { modelFixes } from '../modelFixes';
 
-// Every model is scaled to fit this box and stood on its feet, whatever size the generator made it.
+// The tallest Pikachu stands MAX.h tall; the rest are scaled by their real height, and nothing may
+// outgrow this box, whatever size the generator made it. Every model is stood on its feet.
 const MAX = { w: 0.98, h: 1.1, d: 0.85 };
 
-function Loaded({ slug }: { slug: string }) {
+function Loaded({ slug, sizeScale }: { slug: string; sizeScale: number }) {
   const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/${slug}.glb`);
   const fit = useMemo(() => {
     // Tripo models come out facing +X; turn them to face the viewer (+Z), then apply any tilt fix.
@@ -20,9 +21,9 @@ function Loaded({ slug }: { slug: string }) {
     const box = new THREE.Box3().setFromObject(holder, true); // precise: measure real vertices, not the tilted box
     const size = box.getSize(new THREE.Vector3());
     const c = box.getCenter(new THREE.Vector3());
-    const s = Math.min(MAX.w / size.x, MAX.h / size.y, MAX.d / size.z);
+    const s = Math.min((MAX.h * sizeScale) / size.y, MAX.w / size.x, MAX.d / size.z);
     return { holder, s, pos: [-c.x * s, -box.min.y * s, -c.z * s] as [number, number, number] };
-  }, [scene, slug]);
+  }, [scene, slug, sizeScale]);
   return (
     <group position={fit.pos} scale={fit.s}>
       <primitive object={fit.holder} />
@@ -31,9 +32,9 @@ function Loaded({ slug }: { slug: string }) {
 }
 
 // Shown while a model loads, fails, or has not been generated yet.
-function Placeholder() {
+function Placeholder({ sizeScale }: { sizeScale: number }) {
   return (
-    <mesh position={[0, 0.42, 0]}>
+    <mesh position={[0, 0.42 * sizeScale, 0]} scale={sizeScale}>
       <capsuleGeometry args={[0.26, 0.3, 6, 16]} />
       <meshStandardMaterial color="#d8c27a" roughness={0.9} transparent opacity={0.45} />
     </mesh>
@@ -62,6 +63,7 @@ export function PikachuModel({ pikachu, slot, focus, selected, onSelect }: Props
   const ref = useRef<THREE.Group>(null);
   const [hover, setHover] = useState(false);
   const target = useMemo(() => new THREE.Vector3(), []);
+  const sizeScale = scaleOf(pikachu);
 
   useFrame((_, dt) => {
     const g = ref.current;
@@ -95,17 +97,17 @@ export function PikachuModel({ pikachu, slot, focus, selected, onSelect }: Props
       }}
     >
       {pikachu.hasModel ? (
-        <Boundary fallback={<Placeholder />}>
-          <Suspense fallback={<Placeholder />}>
-            <Loaded slug={pikachu.slug} />
+        <Boundary fallback={<Placeholder sizeScale={sizeScale} />}>
+          <Suspense fallback={<Placeholder sizeScale={sizeScale} />}>
+            <Loaded slug={pikachu.slug} sizeScale={sizeScale} />
           </Suspense>
         </Boundary>
       ) : (
-        <Placeholder />
+        <Placeholder sizeScale={sizeScale} />
       )}
       {/* soft contact shadow */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}>
-        <circleGeometry args={[0.42, 24]} />
+        <circleGeometry args={[0.42 * sizeScale, 24]} />
         <meshBasicMaterial color="#000" transparent opacity={0.22} depthWrite={false} />
       </mesh>
     </group>
